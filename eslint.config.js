@@ -3,6 +3,8 @@ import react from 'eslint-plugin-react';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import testingLibrary from 'eslint-plugin-testing-library';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -12,9 +14,8 @@ export default tseslint.config(
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      'plugin:jest-dom/recommended',
-      'plugin:testing-library/react',
-      prettier,
+      testingLibrary.configs['flat/react'],
+      eslintPluginPrettierRecommended,
     ],
     settings: { react: { version: '18.3' } },
     files: ['**/*.{ts,tsx}'],
@@ -29,6 +30,7 @@ export default tseslint.config(
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
+      'testing-library': testingLibrary,
       react,
     },
     rules: {
